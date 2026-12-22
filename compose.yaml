@@ -1,0 +1,9 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        INCLUDE_DRAFTS: "1"
+    ports:
+      - "127.0.0.1:8080:8080"

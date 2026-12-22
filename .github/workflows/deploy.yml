@@ -1,0 +1,56 @@
+name: Validate and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run lint
+      - name: Validate source data for preview
+        run: npm run validate:preview
+      - name: Public build when every case is ready
+        id: public
+        continue-on-error: true
+        run: npm run validate && npm run build
+      - name: Preview build while drafts remain
+        if: steps.public.outcome != 'success'
+        run: npm run build:preview
+      - run: npm run smoke
+      - uses: actions/upload-pages-artifact@v3
+        if: github.event_name != 'pull_request' && steps.public.outcome == 'success'
+        with:
+          path: dist
+    outputs:
+      public: ${{ steps.public.outcome }}
+
+  deploy:
+    if: github.event_name != 'pull_request' && needs.validate.outputs.public == 'success'
+    needs: validate
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

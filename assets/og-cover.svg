@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#16345c"/>
+      <stop offset="0.62" stop-color="#0b1c36"/>
+      <stop offset="0.62" stop-color="#dfe8f2"/>
+      <stop offset="1" stop-color="#c9d6e6"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#sky)"/>
+  <circle cx="1040" cy="90" r="42" fill="#f4f0d8"/>
+  <polygon points="600,150 860,280 340,280" fill="#f7fbff"/>
+  <rect x="360" y="280" width="480" height="230" fill="#243656"/>
+  <rect x="400" y="320" width="64" height="86" rx="6" fill="#ffd27a"/>
+  <rect x="484" y="320" width="64" height="86" rx="6" fill="#ffd27a"/>
+  <rect x="568" y="320" width="64" height="86" rx="6" fill="#ffd27a"/>
+  <rect x="652" y="320" width="64" height="86" rx="6" fill="#ffd27a"/>
+  <rect x="736" y="320" width="64" height="86" rx="6" fill="#ffd27a"/>
+  <text x="80" y="120" fill="#f6f0e6" font-family="Georgia, serif" font-size="54">Пять окон до полуночи</text>
+  <text x="80" y="175" fill="#c5d0e0" font-family="Segoe UI, sans-serif" font-size="28">2026 → 2027</text>
+</svg>

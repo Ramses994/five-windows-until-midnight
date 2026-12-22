@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Пять проектов 2026 года • Новогодняя открытка 2027",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "$schema",
+    "profile",
+    "cases"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resume",
+        "github"
+      ],
+      "properties": {
+        "resume": {
+          "$ref": "#/$defs/url"
+        },
+        "github": {
+          "$ref": "#/$defs/url"
+        }
+      }
+    },
+    "cases": {
+      "description": "Порядок показа соответствует порядку в массиве. Перед публикацией отберите только ready и проверьте уникальность id.",
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/case"
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "draftText": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "\\S"
+    },
+    "url": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "uri",
+      "pattern": "^https://[^/\\s?#]+(?:[/?#]\\S*)?$"
+    },
+    "case": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "status",
+        "title",
+        "category",
+        "story",
+        "dev",
+        "links"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+          "description": "Постоянный идентификатор для переключения режима на том же кейсе."
+        },
+        "status": {
+          "enum": [
+            "draft",
+            "ready"
+          ]
+        },
+        "title": {
+          "$ref": "#/$defs/draftText"
+        },
+        "category": {
+          "$ref": "#/$defs/draftText"
+        },
+        "story": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "metaphor",
+            "text"
+          ],
+          "properties": {
+            "metaphor": {
+              "$ref": "#/$defs/draftText"
+            },
+            "text": {
+              "$ref": "#/$defs/draftText"
+            }
+          }
+        },
+        "dev": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "problem",
+            "solution",
+            "stack",
+            "effect"
+          ],
+          "properties": {
+            "problem": {
+              "$ref": "#/$defs/draftText"
+            },
+            "solution": {
+              "$ref": "#/$defs/draftText",
+              "description": "Личный вклад автора. Для командной работы укажите, за какую часть он отвечал."
+            },
+            "stack": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "uniqueItems": true
+            },
+            "effect": {
+              "$ref": "#/$defs/draftText",
+              "description": "Наблюдаемый результат. Цифры указывайте только при наличии подтверждения."
+            }
+          }
+        },
+        "links": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "github",
+            "demo"
+          ],
+          "properties": {
+            "github": {
+              "$ref": "#/$defs/url"
+            },
+            "demo": {
+              "$ref": "#/$defs/url"
+            }
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ready"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "title": {
+            "$ref": "#/$defs/text"
+          },
+          "category": {
+            "$ref": "#/$defs/text"
+          },
+          "story": {
+            "properties": {
+              "metaphor": {
+                "$ref": "#/$defs/text"
+              },
+              "text": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          },
+          "dev": {
+            "properties": {
+              "problem": {
+                "$ref": "#/$defs/text"
+              },
+              "solution": {
+                "$ref": "#/$defs/text"
+              },
+              "stack": {
+                "minItems": 1
+              },
+              "effect": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

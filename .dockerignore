@@ -1,0 +1,16 @@
+.git/
+.gitignore
+.github/
+.vscode/
+.idea/
+node_modules/
+dist/
+coverage/
+*.md
+.env
+.env.*
+**/.npmrc
+Dockerfile*
+compose.yaml
+.dockerignore
+Thumbs.db
